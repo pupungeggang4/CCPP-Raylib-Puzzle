@@ -6,7 +6,7 @@
 
 struct GameVar {
     int running; Camera2D camera; float dt;
-    int width; int height;
+    int width; int height; float aspRatio;
     int scene; int state;
 };
 

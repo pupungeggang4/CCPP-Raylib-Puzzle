@@ -1,3 +1,3 @@
 #include "gamevar.h"
 
-GameVar gameVar = {0}
+GameVar gameVar = {0};

@@ -1,5 +1,12 @@
 #include "includes.h"
 
+#include "gamevar.h"
+#include "game.h"
+
 int main(int argc, char** argv) {
-    return 0;
+    gameInit(&gameVar);
+    while (gameVar.running) {
+        gameLoop(&gameVar);
+    }
+    gameEnd(&gameVar);
 }
