@@ -1,6 +1,8 @@
 #include "game.h"
 #include "gamevar.h"
 
+#include "scene.h"
+
 void gameInit(GameVar* gameVar) {
     gameVar->width = 800; gameVar->height = 600; gameVar->aspRatio = 0.75;
     SetConfigFlags(FLAG_VSYNC_HINT);
@@ -22,9 +24,13 @@ void gameInit(GameVar* gameVar) {
 }
 
 void gameLoop(GameVar* gameVar) {
+    gameVar->camera.zoom = GetRenderWidth() / (float)gameVar->width;
+    gameVar->dt = GetFrameTime();
+    sceneUpdates[gameVar->scene](gameVar);
     BeginDrawing();
     BeginMode2D(gameVar->camera);
     ClearBackground(RAYWHITE);
+    sceneRenders[gameVar->scene](gameVar);
     EndMode2D();
     EndDrawing();
 
@@ -32,7 +38,18 @@ void gameLoop(GameVar* gameVar) {
 }
 
 void gameHandleInput(GameVar* gameVar) {
-
+    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+        Vector2 pos = GetMousePosition();
+        pos = Vector2Scale(pos, 1 / gameVar->camera.zoom);
+        printf("(%.0f, %.0f)\n", pos.x, pos.y);
+        sceneHandleMouses[gameVar->scene](gameVar, pos, LEFT);
+    } else if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
+        Vector2 pos = GetMousePosition();
+        pos = Vector2Scale(pos, 1 / gameVar->camera.zoom);
+        printf("(%.0f, %.0f)\n", pos.x, pos.y);
+        sceneHandleMouses[gameVar->scene](gameVar, pos, RIGHT);
+    }
+    sceneHandleKeys[gameVar->scene](gameVar);
 }
 
 void gameEnd(GameVar* gameVar) {
