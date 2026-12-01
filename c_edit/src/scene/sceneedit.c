@@ -1,5 +1,6 @@
 #include "scene.h"
 
+#include "asset.h"
 #include "render.h"
 
 void sceneEditorReady(GameVar* gameVar) {
@@ -11,7 +12,7 @@ void sceneEditorUpdate(GameVar* gameVar) {
 }
 
 void sceneEditorRender(GameVar* gameVar) {
-    drawText("123", (Vector2){20, 20}, 20, BLACK);
+    drawTexture(asset.texture[T_BUTTON], (Rectangle){0, 0, 160, 160});
 }
 
 void sceneEditorHandleKey(GameVar* gameVar) {

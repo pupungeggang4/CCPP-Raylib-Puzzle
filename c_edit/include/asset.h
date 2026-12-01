@@ -4,8 +4,15 @@
 #include "includes.h"
 #include "types.h"
 
+enum TextureName {T_BUTTON, T_PLAYER, T_TILE, T_ENTITY};
+
 struct Asset {
-    texture2D texture[128];
+    Texture2D texture[128];
 };
+
+void assetLoad(Asset* asset);
+void assetDispose(Asset* asset);
+
+extern Asset asset;
 
 #endif

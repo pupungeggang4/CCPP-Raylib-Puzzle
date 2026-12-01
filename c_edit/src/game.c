@@ -1,4 +1,6 @@
 #include "game.h"
+#include "asset.h"
+
 #include "gamevar.h"
 
 #include "scene.h"
@@ -19,6 +21,9 @@ void gameInit(GameVar* gameVar) {
     SetWindowPosition((mWidth - wWidth) / 2, (mHeight - wHeight) / 2);
     #endif
     SetExitKey(KEY_GRAVE);
+
+    assetLoad(&asset);
+
     gameVar->running = TRUE;
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
 }
@@ -53,5 +58,6 @@ void gameHandleInput(GameVar* gameVar) {
 }
 
 void gameEnd(GameVar* gameVar) {
+    assetDispose(&asset);
     CloseWindow();
 }
