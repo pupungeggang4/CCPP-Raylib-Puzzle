@@ -26,6 +26,7 @@ void gameInit(GameVar* gameVar) {
 
     gameVar->running = TRUE;
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
+    gameVar->scene = S_EDITOR;
 }
 
 void gameLoop(GameVar* gameVar) {

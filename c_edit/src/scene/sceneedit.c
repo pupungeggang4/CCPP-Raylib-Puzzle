@@ -1,6 +1,7 @@
 #include "scene.h"
 
 #include "asset.h"
+#include "ui.h"
 #include "render.h"
 
 void sceneEditorReady(GameVar* gameVar) {
@@ -12,7 +13,7 @@ void sceneEditorUpdate(GameVar* gameVar) {
 }
 
 void sceneEditorRender(GameVar* gameVar) {
-    drawTexture(asset.texture[T_BUTTON], (Rectangle){0, 0, 160, 160});
+    drawTextureClip(asset.texture[T_BUTTON], 4, 4, T_PLAY, uiUpper.buttonPlay);
 }
 
 void sceneEditorHandleKey(GameVar* gameVar) {

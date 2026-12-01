@@ -5,6 +5,7 @@
 #include "types.h"
 
 enum TextureName {T_BUTTON, T_PLAYER, T_TILE, T_ENTITY};
+enum TextureButton {T_PLAY, T_PAUSE, T_STOP};
 
 struct Asset {
     Texture2D texture[128];
