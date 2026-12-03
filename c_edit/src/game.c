@@ -27,11 +27,13 @@ void gameInit(GameVar* gameVar) {
     gameVar->running = TRUE;
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
     gameVar->scene = S_EDITOR;
+    gameVar->sceneNext = -1;
 }
 
 void gameLoop(GameVar* gameVar) {
     gameVar->camera.zoom = GetRenderWidth() / (float)gameVar->width;
     gameVar->dt = GetFrameTime();
+    gameHandleInput(gameVar);
     sceneUpdates[gameVar->scene](gameVar);
     BeginDrawing();
     BeginMode2D(gameVar->camera);
@@ -39,6 +41,12 @@ void gameLoop(GameVar* gameVar) {
     sceneRenders[gameVar->scene](gameVar);
     EndMode2D();
     EndDrawing();
+
+    if (gameVar->sceneNext != -1) {
+        gameVar->scene = gameVar->sceneNext;
+        sceneReadys[gameVar->scene](gameVar);
+        gameVar->sceneNext = -1;
+    }
 
     if (WindowShouldClose()) gameVar->running = FALSE;
 }

@@ -4,6 +4,8 @@
 #include "ui.h"
 #include "render.h"
 
+#include "gamevar.h"
+
 void sceneEditorReady(GameVar* gameVar) {
 
 }
@@ -13,7 +15,8 @@ void sceneEditorUpdate(GameVar* gameVar) {
 }
 
 void sceneEditorRender(GameVar* gameVar) {
-    drawTextureClip(asset.texture[T_BUTTON], 4, 4, T_PLAY, uiUpper.buttonPlay);
+    Vector2 clip = {20, 20};
+    drawTextureClip(asset.texture[T_BUTTON], B_PLAY, 4, clip, uiUpper.buttonPlay);
 }
 
 void sceneEditorHandleKey(GameVar* gameVar) {
@@ -21,5 +24,9 @@ void sceneEditorHandleKey(GameVar* gameVar) {
 }
 
 void sceneEditorHandleMouse(GameVar* gameVar, Vector2 pos, int button) {
-
+    if (button == LEFT) {
+        if (CheckCollisionPointRec(pos, uiUpper.buttonPlay)) {
+            gameVar->sceneNext = S_RUN;
+        }
+    }
 }

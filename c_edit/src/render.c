@@ -13,12 +13,11 @@ void drawTexture(Texture2D texture, Rectangle rect) {
     DrawTextureV(texture, pos, WHITE);
 }
 
-void drawTextureClip(Texture2D texture, int x, int y, int index, Rectangle dst) {
-    int sx = index % x;
-    int sy = (index - sx) / x;
+void drawTextureClip(Texture2D texture, int index, int col, Vector2 clipSize, Rectangle dst) {
+    int x = index % col;
+    int y = (index - x) / col;
     Rectangle src = {
-        texture.width / x * sx, texture.height / y * sy,
-        texture.width / x, texture.height / y
+        clipSize.x * x, clipSize.y * y, clipSize.x, clipSize.y
     };
     Vector2 origin = {0, 0};
     DrawTexturePro(texture, src, dst, origin, 0, WHITE);

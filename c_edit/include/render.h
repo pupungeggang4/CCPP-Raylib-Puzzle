@@ -7,6 +7,6 @@
 void drawText(const char*, Vector2, int, Color);
 void drawRect(Rectangle, Color);
 void drawTexture(Texture2D, Rectangle);
-void drawTextureClip(Texture2D, int, int, int, Rectangle);
+void drawTextureClip(Texture2D, int, int, Vector2, Rectangle);
 
 #endif
