@@ -13,6 +13,7 @@ typedef struct Vector2i Vector2i;
 typedef struct Recti Recti;
 
 typedef struct Entity Entity;
+typedef struct FieldEditor FieldEditor;
 typedef struct Field Field;
 
 typedef struct GameVar GameVar;

@@ -11,6 +11,12 @@ struct Entity {
     Vector2 pos;
 };
 
+struct FieldEditor {
+    int x; int y;
+    Entity player;
+    Entity entityList[256];
+};
+
 struct Field {
     int x; int y;
     Entity player;
